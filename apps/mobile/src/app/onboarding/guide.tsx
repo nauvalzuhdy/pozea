@@ -21,7 +21,7 @@ export default function GuideScreen() {
 
   return (
     <View style={styles.screen}>
-      <Image source={onboardingAssets.guide.main.source} style={StyleSheet.absoluteFill} blurRadius={30} resizeMode="cover" />
+      <Image source={onboardingAssets.guide.background.source} style={StyleSheet.absoluteFill} resizeMode="cover" fadeDuration={0} />
       <View style={[StyleSheet.absoluteFill, styles.scrim]} />
 
       <View style={[styles.content, { paddingTop: insets.top + spacing.sm, paddingBottom: insets.bottom + spacing.lg }]}>

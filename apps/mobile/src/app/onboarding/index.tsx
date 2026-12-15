@@ -1,4 +1,5 @@
 import { useRouter } from 'expo-router';
+import * as SplashScreen from 'expo-splash-screen';
 import { useState } from 'react';
 import { Platform, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -7,6 +8,7 @@ import { useI18n } from '@/core/i18n';
 import { colors, spacing } from '@/core/theme';
 import { PrimaryButton, TextButton } from '@/core/ui';
 import { LanguageButton, PageDots, PoseCardFan } from '@/features/onboarding/components';
+import { preloadNextScreens } from '@/features/onboarding/preload';
 import { useOnboarding } from '@/features/onboarding/state';
 import { POSES } from '@/features/poses/catalog';
 
@@ -19,6 +21,11 @@ export default function WelcomeScreen() {
   const [heroH, setHeroH] = useState(0);
   const copy = t.onboarding.welcome;
 
+  const onArtworkReady = () => {
+    SplashScreen.hide();
+    preloadNextScreens();
+  };
+
   return (
     <View style={[styles.screen, { paddingTop: insets.top + spacing.sm, paddingBottom: insets.bottom + spacing.lg }]}>
       <View style={styles.topBar}>
@@ -27,7 +34,7 @@ export default function WelcomeScreen() {
       </View>
 
       <View style={styles.hero} onLayout={(e) => setHeroH(e.nativeEvent.layout.height)}>
-        <PoseCardFan maxHeight={heroH || undefined} />
+        <PoseCardFan maxHeight={heroH || undefined} onReady={onArtworkReady} />
       </View>
 
       <View style={styles.copy}>

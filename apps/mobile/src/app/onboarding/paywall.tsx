@@ -69,6 +69,7 @@ export default function PaywallScreen() {
           source={hero.source}
           style={styles.heroImage}
           resizeMode="contain"
+          fadeDuration={0}
           accessible
           accessibilityRole="header"
           accessibilityLabel={`${copy.heroOverline}. ${copy.heroTitle}, ${copy.heroSubtitle}. ${copy.tagline}`}

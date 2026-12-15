@@ -1,9 +1,17 @@
 import { Stack } from 'expo-router';
+import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
+import { useEffect } from 'react';
 
 import { I18nProvider } from '@/core/i18n';
 import { colors } from '@/core/theme';
 import { OnboardingProvider, useOnboarding } from '@/features/onboarding/state';
+
+// The splash screen stays up until the first screen has its images (see app/onboarding/index.tsx).
+SplashScreen.preventAutoHideAsync();
+
+/** Longest time the splash screen waits for images, e.g. on a slow dev tunnel. */
+const SPLASH_TIMEOUT_MS = 3000;
 
 export default function RootLayout() {
   return (
@@ -19,6 +27,13 @@ export default function RootLayout() {
 /** New users only see onboarding; once it is finished or skipped, the rest of the app opens. */
 function RootStack() {
   const { done } = useOnboarding();
+
+  useEffect(() => {
+    // Home has no images to wait for.
+    const timer = setTimeout(() => SplashScreen.hide(), done ? 0 : SPLASH_TIMEOUT_MS);
+    return () => clearTimeout(timer);
+  }, [done]);
+
   return (
     <Stack
       screenOptions={{
